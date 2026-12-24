@@ -1,0 +1,16 @@
+<root BTCPP_format="4" main_tree_to_execute="competition_main">
+  <BehaviorTree ID="competition_main">
+    <Sequence>
+      <!-- Wait for the controller and the playing phase. -->
+      <ReactiveFallback>
+        <Sequence>
+          <IsManualStart key_port="{@manual_start}" start_value="1"/>
+          <IsGameStatus key_port="{@referee_gameStatus}" expected_game_progress="4"/>
+        </Sequence>
+        <KeepRunningUntilFailure><AlwaysSuccess/></KeepRunningUntilFailure>
+      </ReactiveFallback>
+      <!-- RMULSim field coordinates only. Replace before hardware use. -->
+      <SendNav2Goal goal="6.12;4.08;0.65" action_name="navigate_to_pose"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.8)
+project(sentry_control)
+find_package(ament_cmake REQUIRED)
+install(PROGRAMS student_controller.py DESTINATION lib/${PROJECT_NAME} RENAME student_controller)
+ament_package()
